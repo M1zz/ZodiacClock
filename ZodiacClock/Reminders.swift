@@ -1,0 +1,67 @@
+import Foundation
+import UserNotifications
+
+/// Local notifications: one when the timer runs out, and one at the start of each routine.
+enum Reminders {
+    private static let timerID = "timer.done"
+    private static let routinePrefix = "routine."
+
+    static func requestPermission(_ completion: @escaping (Bool) -> Void) {
+        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { granted, _ in
+            DispatchQueue.main.async { completion(granted) }
+        }
+    }
+
+    static func scheduleTimer(at date: Date) {
+        requestPermission { granted in
+            guard granted else { return }
+            let content = UNMutableNotificationContent()
+            content.title = String(localized: "타이머")
+            content.body = String(localized: "시간이 다 됐어요")
+            content.sound = .default
+            let trigger = UNTimeIntervalNotificationTrigger(timeInterval: max(date.timeIntervalSinceNow, 1), repeats: false)
+            UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: timerID, content: content, trigger: trigger))
+        }
+    }
+
+    static func cancelTimer() {
+        let center = UNUserNotificationCenter.current()
+        center.removePendingNotificationRequests(withIdentifiers: [timerID])
+        center.removeDeliveredNotifications(withIdentifiers: [timerID])
+    }
+
+    /// Replaces every routine reminder with one repeating daily notification per routine.
+    static func syncRoutines(_ routines: [Routine], enabled: Bool) {
+        let center = UNUserNotificationCenter.current()
+        center.getPendingNotificationRequests { requests in
+            let old = requests.map(\.identifier).filter { $0.hasPrefix(routinePrefix) }
+            center.removePendingNotificationRequests(withIdentifiers: old)
+            guard enabled else { return }
+
+            for routine in routines {
+                let content = UNMutableNotificationContent()
+                content.title = routine.name
+                content.body = String(localized: "\(routine.zodiac.animal)의 시간")
+                content.sound = .default
+                var when = DateComponents()
+                when.hour = routine.minutes / 60
+                when.minute = routine.minutes % 60
+                let trigger = UNCalendarNotificationTrigger(dateMatching: when, repeats: true)
+                center.add(UNNotificationRequest(identifier: routinePrefix + routine.id.uuidString, content: content, trigger: trigger))
+            }
+        }
+    }
+}
+
+/// Lets notifications show while the app is open.
+final class NotificationPresenter: NSObject, UNUserNotificationCenterDelegate {
+    static let shared = NotificationPresenter()
+
+    func userNotificationCenter(
+        _ center: UNUserNotificationCenter,
+        willPresent notification: UNNotification,
+        withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
+    ) {
+        completionHandler([.banner, .sound])
+    }
+}
