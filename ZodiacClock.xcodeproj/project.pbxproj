@@ -10,9 +10,17 @@
 		AC2000000000000000000030 /* ZodiacWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = AC2000000000000000000001 /* ZodiacWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		AC2000000000000000000031 /* ZodiacWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = AC2000000000000000000002 /* ZodiacWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		AC2000000000000000000032 /* ZodiacWatchWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = AC2000000000000000000003 /* ZodiacWatchWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		C13F65C9B71E4B95C29270CD /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E18267E3379D3D0F3980322E /* Foundation.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		243B5D8EA03612256EAE12C6 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AC1000000000000000000009 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AC1000000000000000000006;
+			remoteInfo = ZodiacClock;
+		};
 		AC2000000000000000000036 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = AC1000000000000000000009 /* Project object */;
@@ -73,36 +81,61 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		0DCB856EACAC827F13B9EC6F /* ZodiacClockTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ZodiacClockTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		AC1000000000000000000001 /* ZodiacClock.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ZodiacClock.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		AC2000000000000000000001 /* ZodiacWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ZodiacWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		AC2000000000000000000002 /* ZodiacWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ZodiacWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		AC2000000000000000000003 /* ZodiacWatchWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ZodiacWatchWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		E18267E3379D3D0F3980322E /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		AC1000000000000000000002 /* ZodiacClock */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
 			path = ZodiacClock;
 			sourceTree = "<group>";
 		};
 		AC1000000000000000000011 /* Shared */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
 			path = Shared;
 			sourceTree = "<group>";
 		};
 		AC2000000000000000000004 /* ZodiacWidget */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
 			path = ZodiacWidget;
 			sourceTree = "<group>";
 		};
 		AC2000000000000000000005 /* ZodiacWatch */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
 			path = ZodiacWatch;
+			sourceTree = "<group>";
+		};
+		CEE078300E68C7698EAD9411 /* ZodiacClockTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
+			path = ZodiacClockTests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		3619F35C66321662DDD811D7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C13F65C9B71E4B95C29270CD /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		AC1000000000000000000003 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -134,6 +167,22 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		6CC9A28F0545E4E93FCD13E4 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				E18267E3379D3D0F3980322E /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		98DF388B8CD5CB3F76F6D93B /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				6CC9A28F0545E4E93FCD13E4 /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		AC1000000000000000000004 = {
 			isa = PBXGroup;
 			children = (
@@ -142,6 +191,8 @@
 				AC2000000000000000000004 /* ZodiacWidget */,
 				AC2000000000000000000005 /* ZodiacWatch */,
 				AC1000000000000000000005 /* Products */,
+				98DF388B8CD5CB3F76F6D93B /* Frameworks */,
+				CEE078300E68C7698EAD9411 /* ZodiacClockTests */,
 			);
 			sourceTree = "<group>";
 		};
@@ -152,6 +203,7 @@
 				AC2000000000000000000001 /* ZodiacWidgetExtension.appex */,
 				AC2000000000000000000002 /* ZodiacWatch.app */,
 				AC2000000000000000000003 /* ZodiacWatchWidgetExtension.appex */,
+				0DCB856EACAC827F13B9EC6F /* ZodiacClockTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -159,6 +211,27 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		08041642CF03267C72E6B648 /* ZodiacClockTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C9E7D72C24EAFC0A148435D5 /* Build configuration list for PBXNativeTarget "ZodiacClockTests" */;
+			buildPhases = (
+				C6D6BA91876AFC62670CBBBF /* Sources */,
+				3619F35C66321662DDD811D7 /* Frameworks */,
+				A8AD86C0C3BA8BEEE8653532 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E759CB6ECF27C0C4990E3058 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				CEE078300E68C7698EAD9411 /* ZodiacClockTests */,
+			);
+			name = ZodiacClockTests;
+			productName = ZodiacClockTests;
+			productReference = 0DCB856EACAC827F13B9EC6F /* ZodiacClockTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 		AC1000000000000000000006 /* ZodiacClock */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = AC100000000000000000000C /* Build configuration list for PBXNativeTarget "ZodiacClock" */;
@@ -180,8 +253,6 @@
 				AC1000000000000000000011 /* Shared */,
 			);
 			name = ZodiacClock;
-			packageProductDependencies = (
-			);
 			productName = ZodiacClock;
 			productReference = AC1000000000000000000001 /* ZodiacClock.app */;
 			productType = "com.apple.product-type.application";
@@ -203,8 +274,6 @@
 				AC2000000000000000000004 /* ZodiacWidget */,
 			);
 			name = ZodiacWidgetExtension;
-			packageProductDependencies = (
-			);
 			productName = ZodiacWidgetExtension;
 			productReference = AC2000000000000000000001 /* ZodiacWidgetExtension.appex */;
 			productType = "com.apple.product-type.app-extension";
@@ -228,8 +297,6 @@
 				AC2000000000000000000005 /* ZodiacWatch */,
 			);
 			name = ZodiacWatch;
-			packageProductDependencies = (
-			);
 			productName = ZodiacWatch;
 			productReference = AC2000000000000000000002 /* ZodiacWatch.app */;
 			productType = "com.apple.product-type.application";
@@ -251,8 +318,6 @@
 				AC2000000000000000000004 /* ZodiacWidget */,
 			);
 			name = ZodiacWatchWidgetExtension;
-			packageProductDependencies = (
-			);
 			productName = ZodiacWatchWidgetExtension;
 			productReference = AC2000000000000000000003 /* ZodiacWatchWidgetExtension.appex */;
 			productType = "com.apple.product-type.app-extension";
@@ -300,11 +365,19 @@
 				AC2000000000000000000006 /* ZodiacWidgetExtension */,
 				AC2000000000000000000007 /* ZodiacWatch */,
 				AC2000000000000000000008 /* ZodiacWatchWidgetExtension */,
+				08041642CF03267C72E6B648 /* ZodiacClockTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		A8AD86C0C3BA8BEEE8653532 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		AC1000000000000000000008 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -364,6 +437,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		C6D6BA91876AFC62670CBBBF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -382,9 +462,52 @@
 			target = AC2000000000000000000008 /* ZodiacWatchWidgetExtension */;
 			targetProxy = AC2000000000000000000038 /* PBXContainerItemProxy */;
 		};
+		E759CB6ECF27C0C4990E3058 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = ZodiacClock;
+			target = AC1000000000000000000006 /* ZodiacClock */;
+			targetProxy = 243B5D8EA03612256EAE12C6 /* PBXContainerItemProxy */;
+		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		43ABB181F2247328E57F7009 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = QGAQ3AY3R3;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.leeo.ZodiacClock.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ZodiacClock.app/ZodiacClock";
+			};
+			name = Debug;
+		};
+		564E8A68BCC24DD9D0AE7798 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = QGAQ3AY3R3;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.leeo.ZodiacClock.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ZodiacClock.app/ZodiacClock";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 		AC100000000000000000000D /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -536,6 +659,7 @@
 		AC200000000000000000001A /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Config/AppGroup.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
@@ -544,7 +668,6 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "십이지 시계";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				INFOPLIST_KEY_WKApplication = YES;
 				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.leeo.ZodiacClock;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -566,6 +689,7 @@
 		AC200000000000000000001B /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Config/AppGroup.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
@@ -574,7 +698,6 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "십이지 시계";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				INFOPLIST_KEY_WKApplication = YES;
 				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.leeo.ZodiacClock;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -691,6 +814,15 @@
 			buildConfigurations = (
 				AC2000000000000000000020 /* Debug */,
 				AC2000000000000000000021 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C9E7D72C24EAFC0A148435D5 /* Build configuration list for PBXNativeTarget "ZodiacClockTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				564E8A68BCC24DD9D0AE7798 /* Release */,
+				43ABB181F2247328E57F7009 /* Debug */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

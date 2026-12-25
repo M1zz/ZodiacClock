@@ -2,6 +2,7 @@ import SwiftUI
 
 /// 24-hour dial: twelve colored segments of two hours each (split into their two single hours),
 /// one animal each, a hand, the current animal in the middle, and a flag for the next routine.
+/// In the last hour before the next routine the middle becomes a shrinking wedge, a full circle being one hour as in the timer.
 /// The middle flips over to show the exact time in numbers. A sun marks noon at the top and a moon marks midnight at the bottom.
 /// Laid out in a 400-unit design space (360 for the ring plus room for the sun and moon) and scaled to fit.
 struct DialView: View {
@@ -9,6 +10,8 @@ struct DialView: View {
     /// Minute of day and SF Symbol of the next routine, shown as a flag the hand travels toward.
     var nextMinutes: Int? = nil
     var nextSymbol: String? = nil
+    /// Minutes left (0...60) to show as a wedge in the middle. Nil shows the current animal.
+    var minutesLeft: Int? = nil
     /// Outline / hand color. Light on the dark sleep screen.
     var ink: Color = .ink
     /// Text color on top of `ink`.
@@ -72,15 +75,23 @@ struct DialView: View {
                         .offset(x: CGFloat(cos(radians)) * 98 * s, y: CGFloat(sin(radians)) * 98 * s)
                 }
 
-                // Center: the current animal, or the exact time on its back.
+                // Center: the current animal or the wedge of time left, or the exact time on its back.
                 ZStack {
                     ZStack {
-                        Circle()
-                            .fill(moment.current.color)
-                        Image(moment.current.imageName)
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 116 * s, height: 116 * s)
+                        if let minutesLeft {
+                            Circle()
+                                .fill(Color.white)
+                            Wedge(fraction: Double(minutesLeft) / 60)
+                                .fill(Color.timerWedge)
+                                .animation(.linear(duration: 1), value: minutesLeft)
+                        } else {
+                            Circle()
+                                .fill(moment.current.color)
+                            Image(moment.current.imageName)
+                                .resizable()
+                                .scaledToFit()
+                                .frame(width: 116 * s, height: 116 * s)
+                        }
                     }
                     .modifier(FlipFace(angle: showsTime ? 180 : 0, isBack: false))
 
@@ -165,6 +176,35 @@ struct Triangle: Shape {
         path.closeSubpath()
         return path
     }
+}
+
+struct Wedge: Shape {
+    var fraction: Double
+
+    var animatableData: Double {
+        get { fraction }
+        set { fraction = newValue }
+    }
+
+    func path(in rect: CGRect) -> Path {
+        var path = Path()
+        let center = CGPoint(x: rect.midX, y: rect.midY)
+        let radius = min(rect.width, rect.height) / 2
+        let amount = min(max(fraction, 0), 1)
+        guard amount > 0 else { return path }
+        if amount >= 1 {
+            path.addEllipse(in: CGRect(x: center.x - radius, y: center.y - radius, width: radius * 2, height: radius * 2))
+            return path
+        }
+        path.move(to: center)
+        path.addArc(center: center, radius: radius, startAngle: .degrees(-90), endAngle: .degrees(-90 + 360 * amount), clockwise: false)
+        path.closeSubpath()
+        return path
+    }
+}
+
+extension Color {
+    static let timerWedge = Color(hex: 0xD1553F)
 }
 
 #Preview {

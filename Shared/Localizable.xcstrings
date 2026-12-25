@@ -133,32 +133,6 @@
         }
       }
     },
-    "다음은 %@ 시간에": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Next, at %@ time"
-          }
-        }
-      }
-    },
-    "다음은 %@ 시간에 %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Next, at %1$@ time, %2$@"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "new",
-            "value": "다음은 %1$@ 시간에 %2$@"
-          }
-        }
-      }
-    },
     "닫기": {
       "localizations": {
         "en": {
@@ -339,16 +313,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Time’s up"
-          }
-        }
-      }
-    },
-    "시계에는 ‘%@ 시간’으로 보여요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Shown on the clock as “%@ time”"
           }
         }
       }
@@ -837,6 +801,72 @@
           "stringUnit": {
             "state": "translated",
             "value": "OK"
+          }
+        }
+      }
+    },
+    "곧": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soon"
+          }
+        }
+      }
+    },
+    "%@까지 %lld분 남음": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ in %2$lld min"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@까지 %2$lld분 남음"
+          }
+        }
+      }
+    },
+    "지금": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Now"
+          }
+        }
+      }
+    },
+    "다음": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next"
+          }
+        }
+      }
+    },
+    "다음은 %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next: %@"
+          }
+        }
+      }
+    },
+    "지금 시작할 시간이에요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It’s time to start"
           }
         }
       }

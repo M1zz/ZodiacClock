@@ -92,20 +92,47 @@ private struct RoutineRow: View {
 
             DatePicker("시간", selection: time, displayedComponents: .hourAndMinute)
 
-            HStack(spacing: 8) {
-                Image(routine.zodiac.imageName)
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 28, height: 28)
-                    .padding(4)
-                    .background(routine.zodiac.color, in: Circle())
-                Text("시계에는 ‘\(routine.zodiac.animal) 시간’으로 보여요")
-                    .foregroundStyle(.secondary)
-            }
+            WeekdayPicker(weekdays: $routine.weekdays)
 
             Toggle("잠자는 시간", isOn: $routine.isSleep)
         }
         .padding(.vertical, 4)
+    }
+}
+
+/// Seven round toggles, one per weekday, in the order of the user's calendar. At least one stays on.
+private struct WeekdayPicker: View {
+    @Binding var weekdays: Set<Int>
+
+    private var order: [Int] {
+        let first = Calendar.current.firstWeekday
+        return (0..<7).map { (first - 1 + $0) % 7 + 1 }
+    }
+
+    var body: some View {
+        HStack(spacing: 4) {
+            ForEach(order, id: \.self) { day in
+                let isOn = weekdays.contains(day)
+                Button {
+                    if !isOn {
+                        weekdays.insert(day)
+                    } else if weekdays.count > 1 {
+                        weekdays.remove(day)
+                    }
+                } label: {
+                    Text(Calendar.current.veryShortStandaloneWeekdaySymbols[day - 1])
+                        .font(.body.bold())
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.6)
+                        .foregroundStyle(isOn ? Color(.systemBackground) : Color.primary)
+                        .frame(maxWidth: .infinity, minHeight: 40)
+                        .background(isOn ? Color.primary : Color(.tertiarySystemFill), in: Circle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(Calendar.current.standaloneWeekdaySymbols[day - 1])
+                .accessibilityAddTraits(isOn ? .isSelected : [])
+            }
+        }
     }
 }
 

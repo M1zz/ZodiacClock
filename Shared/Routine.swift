@@ -1,14 +1,17 @@
 import Foundation
 
-/// One step of the day. Shown on the clock as an animal's time instead of a number.
+/// One step of the day.
 struct Routine: Identifiable, Codable, Equatable {
     var id = UUID()
     var name: String
     var symbol: String      // SF Symbol name
     var minutes: Int        // minutes since midnight, 0..<1440
     var isSleep: Bool = false
+    /// Days it happens on, as `Calendar` weekdays (1 = Sunday ... 7 = Saturday).
+    var weekdays: Set<Int> = Routine.everyDay
 
-    var zodiac: Zodiac { Zodiac.at(minutes: minutes) }
+    static let everyDay = Set(1...7)
+    static let workdays = Set(2...6)
 
     /// Clock time in the user's locale, for the places where numbers are shown.
     var timeText: String {
@@ -26,9 +29,9 @@ struct Routine: Identifiable, Codable, Equatable {
         [
             Routine(name: String(localized: "일어나기"), symbol: "sun.max.fill", minutes: 7 * 60),
             Routine(name: String(localized: "아침 먹기"), symbol: "fork.knife", minutes: 7 * 60 + 30),
-            Routine(name: String(localized: "나가기"), symbol: "backpack.fill", minutes: 8 * 60 + 30),
+            Routine(name: String(localized: "나가기"), symbol: "backpack.fill", minutes: 8 * 60 + 30, weekdays: workdays),
             Routine(name: String(localized: "점심 먹기"), symbol: "fork.knife", minutes: 12 * 60),
-            Routine(name: String(localized: "집에 오기"), symbol: "house.fill", minutes: 18 * 60 + 30),
+            Routine(name: String(localized: "집에 오기"), symbol: "house.fill", minutes: 18 * 60 + 30, weekdays: workdays),
             Routine(name: String(localized: "저녁 먹기"), symbol: "fork.knife", minutes: 19 * 60),
             Routine(name: String(localized: "씻기"), symbol: "shower.fill", minutes: 22 * 60),
             Routine(name: String(localized: "잠자기"), symbol: "moon.stars.fill", minutes: 23 * 60, isSleep: true)
@@ -36,34 +39,61 @@ struct Routine: Identifiable, Codable, Equatable {
     }
 }
 
+extension Routine {
+    /// Lists saved before weekdays existed have no such key: those routines happen every day.
+    init(from decoder: Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        id = try values.decode(UUID.self, forKey: .id)
+        name = try values.decode(String.self, forKey: .name)
+        symbol = try values.decode(String.self, forKey: .symbol)
+        minutes = try values.decode(Int.self, forKey: .minutes)
+        isSleep = try values.decode(Bool.self, forKey: .isSleep)
+        weekdays = try values.decodeIfPresent(Set<Int>.self, forKey: .weekdays) ?? Self.everyDay
+    }
+}
+
 /// Where the user is in the day right now.
 struct DayState {
+    /// The routine happening now. Nil once it has been a while since it started: a finished routine must not still read as "now".
     let current: Routine?
+    /// The next routine, if it starts within a day.
     let next: Routine?
-    /// 0...1, how far we are from `current` toward `next`.
-    let progress: Double
+    /// Minutes until `next` starts, 1...1440. Zero when there is no next routine.
+    let minutesLeft: Int
+
+    /// How long a routine counts as "now" after it starts.
+    static let nowMinutes = 60
+    /// Sleep lasts until the next routine, but never longer than this.
+    static let longestSleep = 12 * 60
 
     var isSleeping: Bool { current?.isSleep ?? false }
 
-    init(routines: [Routine], minutes: Int) {
-        let sorted = routines.sorted { $0.minutes < $1.minutes }
-        guard let first = sorted.first, let last = sorted.last else {
-            current = nil
-            next = nil
-            progress = 0
-            return
+    /// Set only during the last hour before the next routine, when it is time to feel the time running out.
+    /// Never during sleep: a countdown to waking up would only be a worry.
+    var lastHourMinutes: Int? {
+        next != nil && !isSleeping && minutesLeft <= 60 ? minutesLeft : nil
+    }
+
+    init(routines: [Routine], date: Date, calendar: Calendar = .current) {
+        let parts = calendar.dateComponents([.weekday, .hour, .minute], from: date)
+        let week = 7 * 1440
+        let now = ((parts.weekday ?? 1) - 1) * 1440 + (parts.hour ?? 0) * 60 + (parts.minute ?? 0)
+
+        // Every start in the week, as minutes before and after now.
+        let starts = routines.flatMap { routine in
+            routine.weekdays.map { day -> (routine: Routine, ago: Int, ahead: Int) in
+                let ago = (now - (day - 1) * 1440 - routine.minutes + 2 * week) % week
+                return (routine, ago, week - ago)
+            }
         }
-        // Before the first routine of the day we are still in yesterday's last one.
-        let current = sorted.last(where: { $0.minutes <= minutes }) ?? last
-        let next = sorted.first(where: { $0.minutes > minutes }) ?? first
 
-        var span = (next.minutes - current.minutes + 1440) % 1440
-        if span == 0 { span = 1440 }
-        let elapsed = (minutes - current.minutes + 1440) % 1440
+        let latest = starts.min { $0.ago < $1.ago }
+        let limit = latest?.routine.isSleep == true ? Self.longestSleep : Self.nowMinutes
+        current = latest.flatMap { $0.ago < limit ? $0.routine : nil }
 
-        self.current = current
-        self.next = next
-        self.progress = min(max(Double(elapsed) / Double(span), 0), 1)
+        let upcoming = starts.min { $0.ahead < $1.ahead }.flatMap { $0.ahead <= 1440 ? $0 : nil }
+        next = upcoming?.routine
+        minutesLeft = upcoming?.ahead ?? 0
     }
 }
 

@@ -6,7 +6,7 @@ struct ClockEntry: TimelineEntry {
     let routines: [Routine]
 
     var moment: ZodiacMoment { ZodiacMoment(date: date) }
-    var day: DayState { DayState(routines: routines, minutes: moment.minutesOfDay) }
+    var day: DayState { DayState(routines: routines, date: moment.date) }
 }
 
 struct ClockProvider: TimelineProvider {
@@ -18,7 +18,8 @@ struct ClockProvider: TimelineProvider {
         completion(ClockEntry(date: .now, routines: RoutineStorage.load()))
     }
 
-    /// Twelve hours ahead: a step every ten minutes for the hand, plus the exact start of each routine.
+    /// Twelve hours ahead: a step every ten minutes for the hand, plus the moments a routine changes the
+    /// picture: every five minutes of the hour before it, its start, and an hour later when it stops being "now".
     func getTimeline(in context: Context, completion: @escaping (Timeline<ClockEntry>) -> Void) {
         let routines = RoutineStorage.load()
         let calendar = Calendar.current
@@ -33,11 +34,12 @@ struct ClockProvider: TimelineProvider {
             step = step.addingTimeInterval(600)
         }
         for routine in routines {
-            var when = DateComponents()
-            when.hour = routine.minutes / 60
-            when.minute = routine.minutes % 60
-            if let start = calendar.nextDate(after: now, matching: when, matchingPolicy: .nextTime), start < end {
-                dates.append(start)
+            for offset in Array(stride(from: -60, through: 0, by: 5)) + [DayState.nowMinutes] {
+                let minutes = (routine.minutes + offset + 1440) % 1440
+                let when = DateComponents(hour: minutes / 60, minute: minutes % 60)
+                if let date = calendar.nextDate(after: now, matching: when, matchingPolicy: .nextTime), date < end {
+                    dates.append(date)
+                }
             }
         }
 
@@ -173,6 +175,7 @@ struct ClockWidgetView: View {
             moment: moment,
             nextMinutes: day.next?.minutes,
             nextSymbol: day.next?.symbol,
+            minutesLeft: day.lastHourMinutes,
             ink: isDark ? Color(hex: 0xEEF0F4) : .ink,
             onInk: isDark ? .ink : .white
         )

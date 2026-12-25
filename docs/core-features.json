@@ -1,0 +1,49 @@
+{
+  "features": [
+    {
+      "id": "now-next",
+      "test": "ZodiacClockTests/NowAndNextTests",
+      "title": "지금 할 일과 다음 할 일 보기",
+      "steps": [
+        "일과가 시작된 직후와 한 시간 뒤에 앱을 연다"
+      ],
+      "expect": "시작한 뒤 한 시간은 '지금', 그 뒤에는 '다음' 일과가 크게 보인다"
+    },
+    {
+      "id": "last-hour",
+      "test": "ZodiacClockTests/LastHourTests",
+      "title": "다음 일과까지 남은 한 시간 보기",
+      "steps": [
+        "다음 일과가 한 시간 안으로 남았을 때 앱을 연다"
+      ],
+      "expect": "다이얼 가운데 부채꼴이 남은 만큼 보이고 점점 줄어든다"
+    },
+    {
+      "id": "weekdays",
+      "test": "ZodiacClockTests/WeekdayTests",
+      "title": "요일마다 다른 일과",
+      "steps": [
+        "평일에만 하는 일과를 만들고 토요일에 앱을 연다"
+      ],
+      "expect": "그 일과가 보이지 않는다"
+    },
+    {
+      "id": "routines-saved",
+      "test": "ZodiacClockTests/RoutineStorageTests",
+      "title": "일과 저장",
+      "steps": [
+        "일과를 고치고 앱을 다시 연다"
+      ],
+      "expect": "고친 일과가 그대로 있다"
+    },
+    {
+      "id": "timer",
+      "test": "ZodiacClockTests/TimerTests",
+      "title": "타이머",
+      "steps": [
+        "10분 타이머를 켜고 앱을 닫았다가 다시 연다"
+      ],
+      "expect": "남은 시간이 이어지고 끝나면 알려 준다"
+    }
+  ]
+}

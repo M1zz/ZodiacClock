@@ -22,8 +22,8 @@ final class RoutineStore: ObservableObject {
         WatchSync.shared.send(routines)
     }
 
-    func state(at minutes: Int) -> DayState {
-        DayState(routines: routines, minutes: minutes)
+    func state(at date: Date) -> DayState {
+        DayState(routines: routines, date: date)
     }
 
     func add() {

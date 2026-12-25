@@ -184,35 +184,6 @@ struct TimerDisk: View {
     }
 }
 
-struct Wedge: Shape {
-    var fraction: Double
-
-    var animatableData: Double {
-        get { fraction }
-        set { fraction = newValue }
-    }
-
-    func path(in rect: CGRect) -> Path {
-        var path = Path()
-        let center = CGPoint(x: rect.midX, y: rect.midY)
-        let radius = min(rect.width, rect.height) / 2
-        let amount = min(max(fraction, 0), 1)
-        guard amount > 0 else { return path }
-        if amount >= 1 {
-            path.addEllipse(in: CGRect(x: center.x - radius, y: center.y - radius, width: radius * 2, height: radius * 2))
-            return path
-        }
-        path.move(to: center)
-        path.addArc(center: center, radius: radius, startAngle: .degrees(-90), endAngle: .degrees(-90 + 360 * amount), clockwise: false)
-        path.closeSubpath()
-        return path
-    }
-}
-
-extension Color {
-    static let timerWedge = Color(hex: 0xD1553F)
-}
-
 #Preview {
     TimerView(timer: TimerStore())
 }

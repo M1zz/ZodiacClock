@@ -30,7 +30,7 @@ enum Reminders {
         center.removeDeliveredNotifications(withIdentifiers: [timerID])
     }
 
-    /// Replaces every routine reminder with one repeating daily notification per routine.
+    /// Replaces every routine reminder with repeating notifications for the current list.
     static func syncRoutines(_ routines: [Routine], enabled: Bool) {
         let center = UNUserNotificationCenter.current()
         center.getPendingNotificationRequests { requests in
@@ -41,13 +41,17 @@ enum Reminders {
             for routine in routines {
                 let content = UNMutableNotificationContent()
                 content.title = routine.name
-                content.body = String(localized: "\(routine.zodiac.animal)의 시간")
+                content.body = String(localized: "지금 시작할 시간이에요")
                 content.sound = .default
-                var when = DateComponents()
-                when.hour = routine.minutes / 60
-                when.minute = routine.minutes % 60
-                let trigger = UNCalendarNotificationTrigger(dateMatching: when, repeats: true)
-                center.add(UNNotificationRequest(identifier: routinePrefix + routine.id.uuidString, content: content, trigger: trigger))
+
+                // One daily notification when it happens every day, otherwise one for each weekday.
+                let days: [Int?] = routine.weekdays == Routine.everyDay ? [nil] : routine.weekdays.sorted()
+                for day in days {
+                    let when = DateComponents(hour: routine.minutes / 60, minute: routine.minutes % 60, weekday: day)
+                    let trigger = UNCalendarNotificationTrigger(dateMatching: when, repeats: true)
+                    let id = routinePrefix + routine.id.uuidString + (day.map { ".\($0)" } ?? "")
+                    center.add(UNNotificationRequest(identifier: id, content: content, trigger: trigger))
+                }
             }
         }
     }
