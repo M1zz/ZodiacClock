@@ -1,0 +1,17 @@
+name: Demo
+options: {deploymentTarget: {iOS: "17.0"}}
+targets:
+  DemoUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [T]
+    settings:
+      GENERATE_INFOPLIST_FILE: YES
+      PRODUCT_BUNDLE_IDENTIFIER: com.leeo.ZodiacClock.demorunner
+      DEVELOPMENT_TEAM: QGAQ3AY3R3
+      CODE_SIGN_STYLE: Automatic
+      SWIFT_VERSION: "5.0"
+schemes:
+  Demo:
+    build: {targets: {DemoUITests: [test]}}
+    test: {targets: [DemoUITests]}
