@@ -146,8 +146,28 @@ https://m1zz.github.io/ZodiacClock/
 
 ## 심사 메모
 
-No account or sign-in is needed. The app opens with a sample day of routines.
+PURPOSE AND AUDIENCE
+Zodiac Clock is a visual day clock and routine schedule. It is for people who find it hard to read a clock or to feel time passing, such as people with dyscalculia or time blindness, and for children who cannot tell the time yet. An ordinary clock needs number reading and mental arithmetic to answer "what should I do now, and how long until the next thing?" This app answers with a color dial, pictures and one large line of text: Now, Next or Soon. It is a daily planning tool, not a medical app. It does not diagnose or treat any condition.
 
-The dial covers 24 hours, with noon at the top. Tap the middle to see the exact time. When the next routine is less than one hour away, the middle turns into a red wedge that shows the time left (a full circle is one hour). To see it right away, open Routines and set a routine to start within the next hour.
+HOW TO USE THE MAIN FEATURES
+No account, login, demo credentials or sample files are needed. The app opens with a sample day of routines.
+1. Main screen: the dial covers 24 hours, with noon at the top. The large text shows what is happening now or what comes next. Tap the middle of the dial to see the exact time, and tap again to go back.
+2. Last hour: when the next routine is less than one hour away, the middle becomes a red wedge that shows the time left (a full circle is one hour). To see it right away, open Routines and add a routine that starts within the next hour.
+3. Timer: tap Timer and choose 5 to 60 minutes. The wedge shrinks as time passes, and a notification arrives at the end if notifications are allowed.
+4. Routines: tap Routines to add, edit or delete a routine. Each has a picture, name, time, weekdays and an optional Sleep time setting. Turn on "Notify when a routine starts" for reminders.
+5. Widgets and Apple Watch: Home Screen and Lock Screen widgets, a Watch app and complications show the same day.
 
-The app makes no network connections and collects no data. Routines are stored on the device and sent only to the user's own paired Apple Watch.
+EXTERNAL SERVICES
+None. The app makes no network connections and collects no data. It uses no third-party SDKs, data providers, authentication, payment processors or AI services. Routines are stored on the device and sent only to the user's own paired Apple Watch through Apple's WatchConnectivity.
+
+REGIONAL DIFFERENCES
+None. All features work the same in every region. Only the interface language changes (Korean or English).
+
+REGULATED INDUSTRY AND THIRD-PARTY MATERIAL
+Not applicable. The app is not in a regulated industry. The animal drawings and app icon are our own work, and the only other symbols are Apple's SF Symbols.
+
+IN-APP PURCHASE
+None. The app is free, with no purchases, subscriptions, ads or paid content.
+
+ACCOUNTS AND USER-GENERATED CONTENT
+None. There is no registration, and nothing a user enters is shared with other users.
