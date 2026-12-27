@@ -30,6 +30,13 @@ enum Reminders {
         center.removeDeliveredNotifications(withIdentifiers: [timerID])
     }
 
+    /// One hour earlier, which is the day before for a routine just after midnight.
+    static func hourBefore(_ minutes: Int, weekday: Int?) -> DateComponents {
+        let early = (minutes + 1440 - 60) % 1440
+        let day = weekday.map { minutes < 60 ? ($0 + 5) % 7 + 1 : $0 }
+        return DateComponents(hour: early / 60, minute: early % 60, weekday: day)
+    }
+
     /// Replaces every routine reminder with repeating notifications for the current list.
     static func syncRoutines(_ routines: [Routine], enabled: Bool) {
         let center = UNUserNotificationCenter.current()
@@ -51,6 +58,15 @@ enum Reminders {
                     let trigger = UNCalendarNotificationTrigger(dateMatching: when, repeats: true)
                     let id = routinePrefix + routine.id.uuidString + (day.map { ".\($0)" } ?? "")
                     center.add(UNNotificationRequest(identifier: id, content: content, trigger: trigger))
+
+                    if routine.hasCountdown {
+                        let early = UNMutableNotificationContent()
+                        early.title = routine.name
+                        early.body = String(localized: "한 시간 남았어요")
+                        early.sound = .default
+                        let trigger = UNCalendarNotificationTrigger(dateMatching: hourBefore(routine.minutes, weekday: day), repeats: true)
+                        center.add(UNNotificationRequest(identifier: id + ".early", content: early, trigger: trigger))
+                    }
                 }
             }
         }

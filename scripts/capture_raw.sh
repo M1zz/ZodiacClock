@@ -34,7 +34,7 @@ shot() { # 이름 분 [추가 인자...]
 for LANG_CODE REGION in ko ko_KR en en_US; do
   [[ -n ${ONLY_LANG:-} && $ONLY_LANG != $LANG_CODE ]] && continue
   shot 01-now 515
-  shot 02-last-hour 695
+  shot 02-last-hour 485
   if [[ $KIND != watch ]]; then
     shot 03-timer 620 -demoScreen timer -timer.end $(( $(date +%s) + 1500 ))
     shot 04-routines 620 -demoScreen routines

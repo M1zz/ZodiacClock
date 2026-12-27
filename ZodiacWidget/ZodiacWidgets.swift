@@ -90,17 +90,17 @@ struct ClockWidgetView: View {
         case .accessoryCircular:
             ZStack {
                 AccessoryWidgetBackground()
-                animal.padding(5)
+                glance.padding(5)
             }
             .containerBackground(.clear, for: .widget)
         case .accessoryRectangular:
             HStack(spacing: 8) {
-                animal.frame(width: 44, height: 44)
+                glance.frame(width: 44, height: 44)
                 VStack(alignment: .leading, spacing: 0) {
                     Text(nowText)
                         .font(.headline)
-                    if let next = day.next {
-                        Text("다음: \(next.name)")
+                    if let nextText {
+                        Text(nextText)
                             .font(.body)
                     }
                 }
@@ -111,14 +111,14 @@ struct ClockWidgetView: View {
             .containerBackground(.clear, for: .widget)
         case .accessoryInline:
             Label {
-                Text(verbatim: "\(moment.title) · \(nowText)")
+                Text(verbatim: inlineText)
             } icon: {
-                Image(systemName: day.current?.symbol ?? "clock")
+                Image(systemName: isSoon ? day.next?.symbol ?? "clock" : day.current?.symbol ?? "clock")
             }
             .containerBackground(.clear, for: .widget)
         #if os(watchOS)
         case .accessoryCorner:
-            animal
+            glance
                 .padding(3)
                 .widgetLabel {
                     Text(nowText)
@@ -139,8 +139,8 @@ struct ClockWidgetView: View {
                         .font(.body)
                         .opacity(0.7)
                     Spacer(minLength: 0)
-                    if let next = day.next {
-                        Text("다음: \(next.name)")
+                    if let nextText {
+                        Text(nextText)
                             .font(.body)
                     }
                 }
@@ -160,6 +160,33 @@ struct ClockWidgetView: View {
     private var nowText: String {
         if day.isSleeping { return String(localized: "자는 시간") }
         return day.current?.name ?? moment.title
+    }
+
+    private var isSoon: Bool { day.lastHourMinutes != nil }
+
+    private var nextText: String? {
+        guard let next = day.next else { return nil }
+        return isSoon ? String(localized: "곧: \(next.name)") : String(localized: "다음: \(next.name)")
+    }
+
+    private var inlineText: String {
+        if isSoon, let nextText { return nextText }
+        return day.current == nil ? moment.title : "\(moment.title) · \(nowText)"
+    }
+
+    /// The smallest widgets have room for one picture: the time left when it is running out, else the animal.
+    @ViewBuilder
+    private var glance: some View {
+        if let minutes = day.lastHourMinutes, let next = day.next {
+            Wedge(fraction: Double(minutes) / 60)
+                .padding(4)
+                .overlay(Circle().strokeBorder(lineWidth: 2))
+                .widgetAccentable()
+                .accessibilityElement()
+                .accessibilityLabel("\(next.name)까지 \(minutes)분 남음")
+        } else {
+            animal
+        }
     }
 
     private var animal: some View {

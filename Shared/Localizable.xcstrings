@@ -870,6 +870,56 @@
           }
         }
       }
+    },
+    "세워 두기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stand"
+          }
+        }
+      }
+    },
+    "남은 한 시간 보기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show the last hour"
+          }
+        }
+      }
+    },
+    "한 시간 남았어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One hour to go"
+          }
+        }
+      }
+    },
+    "곧: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soon: %@"
+          }
+        }
+      }
+    },
+    "‘남은 한 시간 보기’를 켠 일과는 시작 한 시간 전부터 남은 시간이 줄어드는 모습으로 보입니다. 알림을 켰다면 그때도 알려 줍니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With “Show the last hour” on, you see the hour before the routine shrink away. If notifications are on, you also get one when that hour begins."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

@@ -26,6 +26,8 @@ struct RoutineEditorView: View {
                         store.routines.remove(atOffsets: offsets)
                     }
                 } footer: {
+                    Text("‘남은 한 시간 보기’를 켠 일과는 시작 한 시간 전부터 남은 시간이 줄어드는 모습으로 보입니다. 알림을 켰다면 그때도 알려 줍니다.")
+                        .font(.body)
                     Text("‘잠자는 시간’으로 표시한 일과가 시작되면 다음 일과까지 화면이 어두워집니다.")
                         .font(.body)
                 }
@@ -76,7 +78,7 @@ private struct RoutineRow: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 16) {
             HStack(spacing: 8) {
                 Picker("아이콘", selection: $routine.symbol) {
                     ForEach(Routine.symbols, id: \.self) { symbol in
@@ -93,6 +95,8 @@ private struct RoutineRow: View {
             DatePicker("시간", selection: time, displayedComponents: .hourAndMinute)
 
             WeekdayPicker(weekdays: $routine.weekdays)
+
+            Toggle("남은 한 시간 보기", isOn: $routine.hasCountdown)
 
             Toggle("잠자는 시간", isOn: $routine.isSleep)
         }

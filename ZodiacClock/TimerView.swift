@@ -69,6 +69,7 @@ struct TimerView: View {
                     }
                 }
                 .sensoryFeedback(.success, trigger: timer.isFinished(at: now))
+                .keepsScreenOn(timer.isRunning(at: now))
             }
             .navigationTitle("타이머")
             .navigationBarTitleDisplayMode(.inline)
