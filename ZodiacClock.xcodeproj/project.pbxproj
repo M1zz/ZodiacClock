@@ -347,7 +347,7 @@
 				};
 			};
 			buildConfigurationList = AC100000000000000000000B /* Build configuration list for PBXProject "ZodiacClock" */;
-			developmentRegion = ko;
+			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
