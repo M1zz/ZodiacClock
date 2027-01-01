@@ -1,3 +1,4 @@
+import LeeoKit
 import SwiftUI
 
 /// A single countdown. Stored as an end date so it keeps running while the app is closed.
@@ -15,6 +16,8 @@ final class TimerStore: ObservableObject {
     }
 
     func start(minutes: Int) {
+        LeeoAnalyticsCenter.track(.coreAction("timer"))
+        LeeoEngagement.shared.registerSignificantEvent()
         let end = Date().addingTimeInterval(Double(minutes) * 60)
         endDate = end
         UserDefaults.standard.set(end.timeIntervalSince1970, forKey: key)

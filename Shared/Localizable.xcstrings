@@ -920,6 +920,142 @@
           }
         }
       }
+    },
+    "의견과 지원": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feedback & Support"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "의견과 지원"
+          }
+        }
+      }
+    },
+    "지금 할 일": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Now and Next"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지금 할 일"
+          }
+        }
+      }
+    },
+    "지금 할 일과와 다음 일과를 알려 줍니다.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tells you what is happening now and what comes next."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지금 할 일과와 다음 일과를 알려 줍니다."
+          }
+        }
+      }
+    },
+    "앞으로 하루 안에 일과가 없어요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing is planned for the next 24 hours."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "앞으로 하루 안에 일과가 없어요."
+          }
+        }
+      }
+    },
+    "한 시간 넘는 타이머": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timers over an hour"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "한 시간 넘는 타이머"
+          }
+        }
+      }
+    },
+    "60분보다 긴 시간도 눈으로 봅니다.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See more than 60 minutes shrink away, too."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "60분보다 긴 시간도 눈으로 봅니다."
+          }
+        }
+      }
+    },
+    "Apple Watch 타이머": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timer on Apple Watch"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Watch 타이머"
+          }
+        }
+      }
+    },
+    "손목에서도 남은 시간이 줄어드는 모습을 봅니다.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Watch the time shrink away on your wrist."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "손목에서도 남은 시간이 줄어드는 모습을 봅니다."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

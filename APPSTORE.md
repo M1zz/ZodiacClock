@@ -52,7 +52,7 @@ DeployBar 가 이 파일을 읽어 App Store Connect 의 스토어 페이지를 
 위젯과 Apple Watch
 홈 화면과 잠금 화면 위젯, Apple Watch 앱과 컴플리케이션에서도 같은 시계를 봅니다
 
-계정이 필요 없고, 일과는 내 기기에만 저장됩니다. 데이터를 수집하지 않습니다.
+계정이 필요 없고, 일과는 개발자에게 보내지 않습니다.
 
 ### 지원 URL
 
@@ -116,7 +116,7 @@ From 5 to 60 minutes, watch the time left get smaller
 Widgets and Apple Watch
 See the same clock in Home Screen and Lock Screen widgets, in the Apple Watch app and in complications
 
-No account needed. Your routines stay on your own devices, and no data is collected.
+No account needed. Your routines are never sent to the developer.
 
 ### 지원 URL
 
@@ -158,7 +158,7 @@ No account, login, demo credentials or sample files are needed. The app opens wi
 5. Widgets and Apple Watch: Home Screen and Lock Screen widgets, a Watch app and complications show the same day.
 
 EXTERNAL SERVICES
-None. The app makes no network connections and collects no data. It uses no third-party SDKs, data providers, authentication, payment processors or AI services. Routines are stored on the device and sent only to the user's own paired Apple Watch through Apple's WatchConnectivity.
+Apple CloudKit only: anonymous usage counts, diagnostics and any feedback the user writes are sent to the developer, and a backup is kept in the user's private iCloud. It uses no third-party SDKs, data providers, authentication, payment processors or AI services. Routines are stored on the device and sent only to the user's own paired Apple Watch through Apple's WatchConnectivity.
 
 REGIONAL DIFFERENCES
 None. All features work the same in every region. Only the interface language changes (Korean or English).

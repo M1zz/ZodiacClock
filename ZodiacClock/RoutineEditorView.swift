@@ -1,3 +1,4 @@
+import LeeoKit
 import SwiftUI
 
 /// Editor for the day's routines. Numbers are fine here: this is where times get set once.
@@ -39,6 +40,11 @@ struct RoutineEditorView: View {
                     Button("기본 일과로 되돌리기", role: .destructive) {
                         store.reset()
                     }
+                }
+
+                Section("의견과 지원") {
+                    NavigationLink(LeeoRoadmapText.entry) { LeeoRoadmapView<ClockSpec>() }
+                    LeeoSupportSection<ClockSpec>()
                 }
             }
             .navigationTitle("하루 일과")
